@@ -1,0 +1,23 @@
+services:
+  linux-dashboard:
+    build: ./linux-dashboard
+    container_name: linux-dashboard
+    restart: unless-stopped
+    ports:
+      - "5017:80"
+  oracle-dashboard:
+    image: nginx:alpine
+    container_name: oracle-dashboard
+    restart: unless-stopped
+    ports:
+      - "5018:80"
+    volumes:
+      - ./oracle-dashboard:/usr/share/nginx/html:ro
+  timesheet-tracking:
+    image: nginx:alpine
+    container_name: timesheet-tracking
+    restart: unless-stopped
+    ports:
+      - "5019:80"
+    volumes:
+      - ./timesheet_tracking:/usr/share/nginx/html:ro
